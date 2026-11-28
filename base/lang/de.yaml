@@ -1,0 +1,76 @@
+# English - the reference translation.
+#
+# Listing this file is a no-op: these values are already the defaults baked into
+# the screens themselves, so a config with no language package speaks English.
+# It exists to be COPIED: `cp en.yaml xx.yaml`, translate the right-hand sides,
+# and you have a new language. Keep the keys identical.
+#
+# Usage - the language file must come AFTER the screens it translates, because
+# ESPHome resolves later-listed package files at a higher priority and lets them
+# win substitution conflicts:
+#
+#   packages:
+#     core:
+#       files:
+#         - base/core.yaml
+#         - base/screens/home.yaml
+#         - base/lang/en.yaml      # <- last
+#
+# See base/lang/README.md.
+
+substitutions:
+  # --- Home screen ---------------------------------------------------------
+  # Weekdays start at Sunday, months at January. C's strftime only speaks
+  # English, which is why these are spelled out rather than formatted.
+  weekday_names: '"Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"'
+  month_names: '"Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"'
+
+  # Printed under the clock. Set to "" for an empty line.
+  home_hint_text: "Drücke den Knopf oder sprich das Wake-Word"
+  home_indoor_label: "innen"
+  home_outdoor_label: "außen"
+
+  # --- "Station" home style (base/screens/home-styles.yaml) ----------------
+  station_outdoor_label: "außen"
+  station_indoor_label: "innen"
+  station_humidity_label: "Luftfeuchte"
+
+  # --- Bare-core status screens (shown when no character package claims a phase)
+  text_starting: "Starte  ..."
+  text_hello: "Hallo"
+  text_hello_morning: "Guten Morgen"
+  text_hello_afternoon: "Guten Nachmittag"
+  text_hello_evening: "Guten Abend"
+  text_hello_sub: "Wie kann ich helfen?"
+  text_no_wifi: "kein Wi-Fi"
+  text_no_ha: "kein Home Assistant"
+  status_idle: "fertig"
+  status_listening: "höre"
+  status_thinking: "denke"
+  status_replying: "spreche"
+  status_error: "Fehler"
+  status_muted: "Mikrofon aus"
+  status_timer: "Timer"
+
+  # --- Terminal (the `crt` character; every other character is mute and needs
+  # no translation)
+  crt_header: "AGENT CONSOLE"
+  crt_idle_hint: "awaiting wake word"
+  crt_listen_label: "input level"
+  crt_muted_text: "microphone off"
+  crt_timer_text: "** TIMER FINISHED **"
+  crt_error_text: "** ERROR **"
+  crt_think_text: "thinking"
+
+  # --- Shopping list screen (base/screens/shopping.yaml) ---------------------
+  shopping_title: "Einkaufsliste"
+  shopping_empty: "leer"
+  shopping_more: "mehr"
+  # --- Calendar screen (base/screens/calendar.yaml) -------------------------
+  # Headings read "Today  Tuesday 17 November", then the weekday; the names
+  # come from weekday_names / month_names above.
+  calendar_title: "Kalendar"
+  calendar_empty: "Kein Termin"
+  calendar_today: "Heute"
+  calendar_tomorrow: "Morgen"
+  calendar_more: "mehr"
