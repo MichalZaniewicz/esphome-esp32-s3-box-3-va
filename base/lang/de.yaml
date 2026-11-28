@@ -1,76 +1,94 @@
-# English - the reference translation.
+# Deutsch (German)
 #
-# Listing this file is a no-op: these values are already the defaults baked into
-# the screens themselves, so a config with no language package speaks English.
-# It exists to be COPIED: `cp en.yaml xx.yaml`, translate the right-hand sides,
-# and you have a new language. Keep the keys identical.
+# Übersetzt aus en.yaml. Die Schlüssel (links) sind identisch mit en.yaml,
+# übersetzt sind nur die Werte (rechts).
 #
-# Usage - the language file must come AFTER the screens it translates, because
-# ESPHome resolves later-listed package files at a higher priority and lets them
-# win substitution conflicts:
+# Verwendung - die Sprachdatei muss NACH den Bildschirmen stehen, die sie
+# übersetzt, denn ESPHome gibt später aufgeführten Package-Dateien eine höhere
+# Priorität; sie gewinnen bei gleichnamigen Substitutions:
 #
 #   packages:
 #     core:
 #       files:
 #         - base/core.yaml
 #         - base/screens/home.yaml
-#         - base/lang/en.yaml      # <- last
+#         - base/lang/de.yaml      # <- als letzte
 #
-# See base/lang/README.md.
+# Oder einfach in der eigenen Konfiguration `language: de` setzen.
+# Siehe base/lang/README.md.
 
 substitutions:
-  # --- Home screen ---------------------------------------------------------
-  # Weekdays start at Sunday, months at January. C's strftime only speaks
-  # English, which is why these are spelled out rather than formatted.
+  # --- Startbildschirm ------------------------------------------------------
+  # Wochentage beginnen mit Sonntag, Monate mit Januar. strftime in C kennt nur
+  # Englisch, deshalb werden die Namen hier ausgeschrieben statt formatiert.
   weekday_names: '"Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"'
   month_names: '"Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"'
 
-  # Printed under the clock. Set to "" for an empty line.
-  home_hint_text: "Drücke den Knopf oder sprich das Wake-Word"
+  # Wird unter der Uhr angezeigt. "" für eine leere Zeile.
+  home_hint_text: "Knopf drücken oder Wake-Word sagen"
   home_indoor_label: "innen"
   home_outdoor_label: "außen"
 
-  # --- "Station" home style (base/screens/home-styles.yaml) ----------------
+  # --- Startbildschirm-Stil "Station" (base/screens/home-styles.yaml) -------
   station_outdoor_label: "außen"
   station_indoor_label: "innen"
   station_humidity_label: "Luftfeuchte"
 
-  # --- Bare-core status screens (shown when no character package claims a phase)
-  text_starting: "Starte  ..."
+  # --- Statusbildschirme des reinen Cores (wenn kein Charakter-Package die
+  # jeweilige Phase übernimmt)
+  text_starting: "Starte ..."
   text_hello: "Hallo"
   text_hello_morning: "Guten Morgen"
-  text_hello_afternoon: "Guten Nachmittag"
+  text_hello_afternoon: "Guten Tag"
   text_hello_evening: "Guten Abend"
   text_hello_sub: "Wie kann ich helfen?"
-  text_no_wifi: "kein Wi-Fi"
+  text_no_wifi: "kein WLAN"
   text_no_ha: "kein Home Assistant"
-  status_idle: "fertig"
-  status_listening: "höre"
-  status_thinking: "denke"
-  status_replying: "spreche"
+  status_idle: "bereit"
+  status_listening: "höre zu"
+  status_thinking: "denke nach"
+  status_replying: "antworte"
   status_error: "Fehler"
   status_muted: "Mikrofon aus"
   status_timer: "Timer"
 
-  # --- Terminal (the `crt` character; every other character is mute and needs
-  # no translation)
-  crt_header: "AGENT CONSOLE"
-  crt_idle_hint: "awaiting wake word"
-  crt_listen_label: "input level"
-  crt_muted_text: "microphone off"
-  crt_timer_text: "** TIMER FINISHED **"
-  crt_error_text: "** ERROR **"
-  crt_think_text: "thinking"
+  # --- Terminal (der Charakter `crt`; alle anderen Charaktere zeigen keinen
+  # Text und brauchen keine Übersetzung)
+  crt_header: "AGENTEN-KONSOLE"
+  crt_idle_hint: "warte auf Wake-Word"
+  crt_listen_label: "Eingangspegel"
+  crt_muted_text: "Mikrofon aus"
+  crt_timer_text: "** TIMER ABGELAUFEN **"
+  crt_error_text: "** FEHLER **"
+  crt_think_text: "denke nach"
 
-  # --- Shopping list screen (base/screens/shopping.yaml) ---------------------
+  # --- Einkaufsliste (base/screens/shopping.yaml) ---------------------------
   shopping_title: "Einkaufsliste"
-  shopping_empty: "leer"
-  shopping_more: "mehr"
-  # --- Calendar screen (base/screens/calendar.yaml) -------------------------
-  # Headings read "Today  Tuesday 17 November", then the weekday; the names
-  # come from weekday_names / month_names above.
-  calendar_title: "Kalendar"
-  calendar_empty: "Kein Termin"
+  shopping_empty: "Liste ist leer"
+  shopping_more: "weitere"
+
+  # --- Kalender (base/screens/calendar.yaml) --------------------------------
+  # Überschriften lauten z. B. "Heute  Dienstag 17 November", danach der
+  # Wochentag; die Namen kommen aus weekday_names / month_names oben.
+  calendar_title: "Kalender"
+  calendar_empty: "Keine Termine"
   calendar_today: "Heute"
   calendar_tomorrow: "Morgen"
-  calendar_more: "mehr"
+  calendar_more: "weitere"
+
+  # --- Einstellungen (base/screens/settings.yaml) ---------------------------
+  # Kachelbeschriftungen kurz halten (max. ca. 10 Zeichen, Kacheln sind 96 px
+  # breit). "Weckton" ist der Piepton, der das erkannte Wake-Word bestätigt.
+  settings_title: "Einstellungen"
+  settings_volume_label: "Lautstärke"
+  settings_mic_label: "Mikrofon"
+  settings_bell_label: "Weckton"
+  # Werte der Routing-Kachel. Sie müssen den Optionen des Selects
+  # "TTS output" im Core entsprechen.
+  settings_tts_this: "Box"
+  settings_tts_external: "Lautspr."
+  settings_tts_both: "Beide"
+
+  # --- Player (base/screens/media.yaml) -------------------------------------
+  media_idle_text: "Keine Wiedergabe"
+  media_unknown_title: "Unbekannt"
