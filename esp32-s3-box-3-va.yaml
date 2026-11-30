@@ -15,7 +15,7 @@ substitutions:
   #     (no artwork, they draw themselves)
   #   pip, astro, momo, franky, wizard, genie, flare, rhea, rufus, agnes,
   #   kacpro, hacker, mandrake, spike, willow, nyx, vesta
-  # Languages: en, pl - or add your own, see base/lang/README.md
+  # Languages: en, pl, de - or add your own, see base/lang/README.md
   assistant: pip
   language: en
 

@@ -74,3 +74,20 @@ substitutions:
   calendar_today: "Today"
   calendar_tomorrow: "Tomorrow"
   calendar_more: "more"
+
+  # --- Settings screen (base/screens/settings.yaml) ---------------------------
+  # Tile labels: keep them to about ten characters, the tiles are 96 px wide.
+  # "Wake sound" is the beep that confirms the wake word was heard.
+  settings_title: "Settings"
+  settings_volume_label: "Volume"
+  settings_mic_label: "Microphone"
+  settings_bell_label: "Wake sound"
+  # The routing tile shows where replies come out.
+  settings_tts_this: "Box"
+  settings_tts_external: "Speaker"
+  settings_tts_both: "Both"
+
+  # --- Media screen (base/screens/media.yaml) --------------------------------
+  # Both take the track title's place, so the same 292 px width.
+  media_idle_text: "Nothing playing"
+  media_unknown_title: "Unknown"
