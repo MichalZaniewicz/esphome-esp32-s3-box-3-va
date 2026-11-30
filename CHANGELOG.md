@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.3.0] - 2026-11-30
+
+A German UI translation, thanks to q-switch
+([#6](https://github.com/MichalZaniewicz/esphome-esp32-s3-box-3-va/pull/6)).
+Tagged `v1.3.0`; the example config tracks `main`, so a normal rebuild picks
+it up. Nothing changes for a config that does not set `language: de`.
+
+### Added
+- **German** (`base/lang/de.yaml`): every screen in the repo, from the home
+  screen and the Station style to settings, media, the shopping list, the
+  calendar and the `crt` terminal. Set `language: de` in your config. Tested
+  by its author on an ESP32-S3-BOX-3 with ESPHome 2026.10.2.
+
+### Fixed
+- **`en.yaml` now lists every key**, as `base/lang/README.md` says it does:
+  the settings and media screen strings were missing, so a translation copied
+  from it would have left those two screens in English. The values are the
+  same defaults the screens already used, so the English UI does not change.
+
 ## [1.2.0] - 2026-11-17
 
 A calendar screen, and "Stop" without a wake word. Tagged `v1.2.0`; the

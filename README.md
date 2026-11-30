@@ -96,6 +96,10 @@ https://github.com/user-attachments/assets/cfbc72c6-e62a-435a-8931-277a9ca3090a
   its own and dismisses with a tap or swipe. Only reachable from Home
   Assistant, never a button or swipe on the box itself. [Details
   below](#draw-on-screen).
+- **English, Polish or German on screen**: every string the screens draw comes
+  from a language package, picked with one substitution (`language: de`).
+  Adding another is a copy of `en.yaml`, see
+  [base/lang/README.md](base/lang/README.md).
 
 ## Characters
 
@@ -320,7 +324,7 @@ base/
     pixel, rain,
     scope, vu              #   seven of these are GENERATED - see scripts/gen
   lang/
-    en.yaml, pl.yaml       # UI translations; copy en.yaml to add one
+    en.yaml, pl.yaml, de.yaml  # UI translations; copy en.yaml to add one
   sounds/
     timer_finished.flac    # the timer alarm, compiled into the firmware
     wake.wav, boot.mp3     # wake beep and the boot chime
