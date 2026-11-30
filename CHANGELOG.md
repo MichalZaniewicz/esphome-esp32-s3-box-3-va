@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.3.1] - 2026-11-30
+
+Fewer false wake-ups. Tagged `v1.3.1`; the example config tracks `main`, so a
+normal rebuild picks it up.
+
+### Fixed
+- **Wake word cutoff and Wake word gain now survive a reboot.** Both numbers
+  restored their saved value and showed it in Home Assistant, but the wake
+  word models went back to the compiled defaults on every boot, so Home
+  Assistant could read 0.9 while the box was detecting at 0.7. They are now
+  re-applied at boot, as Mic gain already was. If you raised the cutoff
+  before and it did not seem to help, it never ran: it does now.
+
+### Changed
+- **The wake word cutoff defaults to 0.9**, up from 0.7, for all three wake
+  words. In a kitchen where people talk, 0.7 measured about six false
+  wake-ups a day, 13 of them in one evening of conversation; 0.9 measured
+  three in 54 hours, with every real "Alexa" in that time still answered. A
+  box that already saved its own `Wake word cutoff` keeps it; set it on the
+  device page in Home Assistant (0.20 to 0.95) to move it either way.
+
 ## [1.3.0] - 2026-11-30
 
 A German UI translation, thanks to q-switch
