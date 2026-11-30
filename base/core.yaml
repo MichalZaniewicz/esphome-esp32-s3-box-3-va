@@ -176,11 +176,18 @@ substitutions:
   # below it should catch more of the noise-only false wakes for free. If real
   # quiet "Alexa" attempts start getting missed, this is the first knob to walk
   # back down (live, via `Prog wykrywania`, before a rebuild).
-  alexa_probability_cutoff: '0.7'
+  #
+  # Raised 0.7 -> 0.9 on 2026-11-30, for all three. In a kitchen where people
+  # talk, 0.7 measured about six false wakes a day (43 in the week to
+  # 2026-11-29, 13 of them in one Sunday evening of conversation); 0.9 measured
+  # 3 in 54 hours (2026-11-19..21), with every real "Alexa" in that time still
+  # answered. It is also the value the `Wake word cutoff` number starts from:
+  # a box that already saved its own value keeps it, a new one starts here.
+  alexa_probability_cutoff: '0.9'
   alexa_sliding_window: '1'
-  okay_nabu_probability_cutoff: '0.7'
+  okay_nabu_probability_cutoff: '0.9'
   okay_nabu_sliding_window: '3'
-  hey_jarvis_probability_cutoff: '0.7'
+  hey_jarvis_probability_cutoff: '0.9'
   hey_jarvis_sliding_window: '3'
   # The "Stop" word (see STOP WORD under micro_wake_word). The model manifest's
   # own values, which is also what Home Assistant Voice PE ships. It only runs
