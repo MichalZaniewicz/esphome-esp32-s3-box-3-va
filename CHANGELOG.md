@@ -19,8 +19,11 @@
   heading is translated in English, Polish and German.
 - **Home status line** (`base/screens/home-status.yaml`, optional, also from
   #7). One entity in the hint line under the clock, with a prefix and a
-  suffix, falling back to the hint while the entity is unavailable. Visible in
-  the default home style, the one that has the hint line.
+  suffix, and `--` for the value while the entity is unavailable. Every home
+  style gives it a place: under the big clock, a third line in the column
+  styles, above the clock in Stack, under the readings in Dashboard, and in
+  the Station family under a second divider, with the indoor strip lifted 18 px
+  to make room. Without the package no style moves a pixel.
 
 ### Fixed
 - **Wake word cutoff and Wake word gain now survive a reboot.** Both numbers

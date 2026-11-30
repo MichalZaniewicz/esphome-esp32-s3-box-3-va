@@ -108,8 +108,8 @@ substitutions:
   # tile_2_icon: "\U000F0335"          # lightbulb
   # tile_2_entity: light.bathroom
   #
-  # Status line: the hint under the clock shows one entity instead (default
-  # home style only; the others leave the hint out).
+  # Status line: the hint under the clock shows one entity instead, and every
+  # home style gives it a place.
   # home_status_entity: sensor.hot_water_return_temperature
   # home_status_prefix: "Return "
   # home_status_suffix: " °C"

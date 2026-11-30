@@ -185,6 +185,12 @@ globals:
     type: lv_obj_t*
     restore_value: false
     initial_value: "nullptr"
+  # The second line, above the home status line. Only drawn when
+  # base/screens/home-status.yaml is installed.
+  - id: station_div2
+    type: lv_obj_t*
+    restore_value: false
+    initial_value: "nullptr"
   - id: station_bar_0
     type: lv_obj_t*
     restore_value: false
@@ -379,10 +385,19 @@ script:
           // whichever of the two uses them.
           lv_obj_t *dashw[6] = {id(w_it),id(w_ih),id(w_io),id(w_vt),id(w_vh),id(w_vo)};
           for (int i=0;i<6;i++) hide(dashw[i]);
-          lv_obj_t *stw[13] = {id(station_out_lbl),id(station_in_lbl),id(station_hum_lbl),id(station_div),
+          lv_obj_t *stw[14] = {id(station_out_lbl),id(station_in_lbl),id(station_hum_lbl),id(station_div),
                                id(station_bar_0),id(station_bar_1),id(station_bar_2),id(station_bar_3),
-                               id(station_bar_4),id(station_bar_5),id(station_bar_6),id(station_bar_7),id(station_bar_8)};
-          for (int i=0;i<13;i++) hide(stw[i]);
+                               id(station_bar_4),id(station_bar_5),id(station_bar_6),id(station_bar_7),id(station_bar_8),
+                               id(station_div2)};
+          for (int i=0;i<14;i++) hide(stw[i]);
+
+          // HOME STATUS LINE (base/screens/home-status.yaml). The hint label
+          // becomes a reading, so every layout gives it a place below, not only
+          // the default one, and it takes the climate colour: it is a value to
+          // read, not a hint to ignore. Station makes room for it by lifting the
+          // indoor strip and the divider; without the package nothing moves.
+          const bool st = ${home_status_on};
+          const int lift = st ? 18 : 0;
 
           if (layout == 1) {                 // BIG: just the clock, centred
             show(clock); hide(date); hide(hint); hide(ind); hide(out);
@@ -484,21 +499,21 @@ script:
             for (int i = 0; i < 2; i++) {
               if (sic[i]) {
                 show(sic[i]);
-                lv_obj_align(sic[i], LV_ALIGN_TOP_LEFT, ICON_X[i], 164);
+                lv_obj_align(sic[i], LV_ALIGN_TOP_LEFT, ICON_X[i], 164 - lift);
                 lv_obj_set_style_text_color(sic[i], lv_color_hex(dt), 0);
               }
               if (sval[i]) {
                 show(sval[i]);
                 lv_obj_set_style_text_font(sval[i], id(font_station_val)->get_lv_font(), 0);
                 lv_obj_set_style_text_align(sval[i], LV_TEXT_ALIGN_LEFT, 0);
-                lv_obj_align(sval[i], LV_ALIGN_TOP_LEFT, ICON_X[i] + 28, 168);
+                lv_obj_align(sval[i], LV_ALIGN_TOP_LEFT, ICON_X[i] + 28, 168 - lift);
                 lv_obj_set_style_text_color(sval[i], lv_color_hex(ck), 0);
               }
               if (slbl[i]) {
                 show(slbl[i]);
                 lv_obj_set_width(slbl[i], 120);
                 lv_obj_set_style_text_align(slbl[i], LV_TEXT_ALIGN_CENTER, 0);
-                lv_obj_align(slbl[i], LV_ALIGN_TOP_LEFT, ICON_X[i] - 20, 198);
+                lv_obj_align(slbl[i], LV_ALIGN_TOP_LEFT, ICON_X[i] - 20, 198 - lift);
                 lv_obj_set_style_text_color(slbl[i], lv_color_hex(cl), 0);
               }
             }
@@ -516,12 +531,12 @@ script:
                 lv_obj_set_size(bars[i], 6, H[i]);
                 lv_obj_set_style_radius(bars[i], 3, 0);
                 lv_obj_set_style_bg_color(bars[i], lv_color_hex(ck), 0);
-                lv_obj_align(bars[i], LV_ALIGN_CENTER, XO[i], 16);
+                lv_obj_align(bars[i], LV_ALIGN_CENTER, XO[i], st ? 10 : 16);
               }
             } else if (id(station_div)) {
               show(id(station_div));
               lv_obj_set_style_bg_color(id(station_div), lv_color_hex(hn), 0);
-              lv_obj_align(id(station_div), LV_ALIGN_TOP_LEFT, 24, 136);
+              lv_obj_align(id(station_div), LV_ALIGN_TOP_LEFT, 24, st ? 130 : 136);
             }
           } else {                           // DEFAULT: the home.yaml layout
             show(clock); show(date); show(hint); show(ind); show(out);
@@ -532,6 +547,29 @@ script:
             lv_obj_align(hint,  LV_ALIGN_CENTER, 0, 32);
             lv_obj_align(ind,   LV_ALIGN_BOTTOM_LEFT, 12, -24);
             lv_obj_align(out,   LV_ALIGN_BOTTOM_RIGHT, -12, -24);
+          }
+
+          if (st) {
+            // Aura's captions are near-black on purpose; the status takes its
+            // accent instead, or it would not be there at all.
+            lv_obj_set_style_text_color(hint, lv_color_hex(station_aura ? ck : cl), LV_PART_MAIN);
+            switch (layout) {
+              case 1: show(hint); lv_obj_align(hint, LV_ALIGN_CENTER, 0, 70); break;       // under the big clock
+              case 2: show(hint); lv_obj_align(hint, LV_ALIGN_TOP_LEFT, 14, 206); break;   // third line of the column
+              case 3: show(hint); lv_obj_align(hint, LV_ALIGN_TOP_MID, 0, 14); break;      // above the clock
+              case 4: show(hint); lv_obj_align(hint, LV_ALIGN_CENTER, 0, 98); break;       // under the three readings
+              case 5: show(hint); lv_obj_align(hint, LV_ALIGN_TOP_RIGHT, -14, 206); break; // third line, right column
+              case 6: show(hint); lv_obj_align(hint, LV_ALIGN_BOTTOM_RIGHT, -14, -22); break; // level with Outside
+              case 7:                                                                       // under a second line
+                show(hint); lv_obj_align(hint, LV_ALIGN_TOP_MID, 0, 215);
+                if (id(station_div2)) {
+                  show(id(station_div2));
+                  lv_obj_set_style_bg_color(id(station_div2), lv_color_hex(hn), 0);
+                  lv_obj_align(id(station_div2), LV_ALIGN_TOP_LEFT, 24, 206);
+                }
+                break;
+              default: break;                                                               // already under the clock
+            }
           }
 
           lv_obj_invalidate(p);
@@ -594,6 +632,15 @@ esphome:
             lv_obj_set_style_pad_all(div, 0, 0);
             lv_obj_add_flag(div, LV_OBJ_FLAG_HIDDEN);
             id(station_div) = div;
+            if (${home_status_on}) {
+              lv_obj_t *div2 = lv_obj_create(p);
+              lv_obj_set_size(div2, 272, 1);
+              lv_obj_set_style_bg_opa(div2, LV_OPA_COVER, 0);
+              lv_obj_set_style_border_width(div2, 0, 0);
+              lv_obj_set_style_pad_all(div2, 0, 0);
+              lv_obj_add_flag(div2, LV_OBJ_FLAG_HIDDEN);
+              id(station_div2) = div2;
+            }
 
             auto bar = [&](){ lv_obj_t *o = lv_obj_create(p);
               lv_obj_set_style_bg_opa(o, LV_OPA_COVER, 0);

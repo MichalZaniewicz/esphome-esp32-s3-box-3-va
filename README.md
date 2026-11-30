@@ -417,7 +417,7 @@ the line to leave it out. ESPHome merges each package's `lvgl:` block into one U
 | `calendar.yaml` | **The next few days from your Home Assistant calendars** as a carousel screen, in the shopping list's look: a heading per day ("Today", "Tomorrow", then the weekday, with the date), each event with its start time, all-day events with a dot, the time in the accent colour while an event is on. Several calendars merge into one list in time order, and an event that appears in two of them shows once. Today plus three more days by default (`calendar_days`), finished events drop off, up to 18 rows then "+N more". The box asks for the events itself with `calendar.get_events` when the screen comes into view and every five minutes while it stays there, so nothing needs setting up in HA. A "Show calendar" button lets Assist bring it up by voice. Set `calendar_entities`. |
 | `notify.yaml` | **Notifications from Home Assistant, full screen**: a big icon in the accent colour, a large title, the details under it and a countdown bar along the bottom, on LVGL's top layer so the screen underneath never changes. One action, `esphome.<device>_show_notification`, with `title`, `message`, `icon` (22 household names: washer, door, timer, package...) and `seconds` (0 = the `Notification time` slider in HA, -1 = until tapped); a tap anywhere dismisses it, and `hide_notification` clears it from an automation. Silent on purpose: sound stays with Home Assistant's own announce. Wakes a night-dimmed screen while it shows. Needs nothing else. |
 | `tiles.yaml` | **Action tiles**: up to six buttons that run something in Home Assistant - start a script and stop it again, switch a light, press a button, turn on a scene. Each tile is a label, a Material Design icon and one entity; it lights while that entity is on and dims while it is unavailable. Tiles without an entity are not drawn, and the rest lay themselves out, one row for up to three and two rows for more. One swipe up from home (`idle_page_below: page_tiles`), or a carousel stop. See [Action tiles](#action-tiles) below. |
-| `home-status.yaml` | **One Home Assistant entity in home's hint line**, under the clock, in place of "Press the button, or say the wake word": a temperature, a pump's state, anything with a prefix and a suffix around it. Falls back to the hint while the entity is unavailable. Rides on `home.yaml`; visible in the default home style, which is the one that has the hint line. |
+| `home-status.yaml` | **One Home Assistant entity in home's hint line**, under the clock, in place of "Press the button, or say the wake word": a temperature, a pump's state, anything with a prefix and a suffix around it. Shows `--` in place of the value while the entity is unavailable. Rides on `home.yaml`, and with `home-styles.yaml` every style gives it a place of its own. |
 
 The **settings screen** is **one swipe down** from home - the device's own switches
 as tap tiles (microphone, wake sound, and where replies come out) plus a volume
@@ -964,11 +964,17 @@ substitutions:
   home_status_suffix: " °C"
 ```
 
-It reads prefix, state, suffix, and goes back to the usual hint while the
-entity is unknown or unavailable. For two values in one line, or a word in
-place of a number, make a template sensor in Home Assistant and point this at
-it: the formatting then changes without a reflash. The hint line belongs to the
-default home style; the other home styles leave it out, and the status with it.
+It reads prefix, state, suffix, with `--` for the state while the entity is
+unknown or unavailable. For two values in one line, or a word in place of a
+number, make a template sensor in Home Assistant and point this at it: the
+formatting then changes without a reflash.
+
+With [Home styles](#home-styles) installed, every style gives the line a place:
+under the big clock in Big, a third line in the Terminal and RightCol columns,
+above the clock in Stack, under the readings in Dashboard, level with
+"Outside" in Corner, and in the Station family under a second divider, with the
+indoor readings lifted to make room. It takes the style's climate colour.
+Without the package, no style changes at all.
 
 ## Night mode
 
