@@ -1,0 +1,59 @@
+###############################################################################
+# Home status line: the hint under the clock shows a Home Assistant entity.
+#
+# An OPTIONAL package, on top of base/screens/home.yaml (it writes into home's
+# hint label, so it has to come after it):
+#
+#   packages:
+#     core:
+#       files:
+#         - base/core.yaml
+#         - base/screens/home.yaml
+#         - base/screens/home-status.yaml
+#   substitutions:
+#     home_status_entity: sensor.hot_water_return_temperature
+#     home_status_prefix: "Return "
+#     home_status_suffix: " °C"
+#
+# The line reads prefix + state + suffix, and goes back to the usual hint while
+# the entity is unknown or unavailable, so a missing sensor never leaves the
+# screen saying "unavailable". One entity, as Home Assistant states it. For two
+# values, or a word instead of a number, make a template sensor in Home
+# Assistant and point this at that: it is the right place for the formatting,
+# and changing it then needs no reflash.
+#
+# It is the home layout's own hint line, so it is visible where that is: the
+# default home style. The other home styles leave the hint out, and this with
+# it.
+#
+# Event driven, like everything on home: the label changes when Home Assistant
+# sends a new state, and only if the text it would show actually differs.
+###############################################################################
+
+substitutions:
+  home_status_entity: none.none
+  home_status_prefix: ""
+  home_status_suffix: ""
+
+esphome:
+  on_boot:
+    - priority: 800
+      then:
+        - logger.log:
+            level: INFO
+            format: "package: screens/home-status.yaml (status line on home)"
+
+text_sensor:
+  - platform: homeassistant
+    id: home_status_src
+    entity_id: ${home_status_entity}
+    internal: true
+    on_value:
+      - lambda: |-
+          const bool none = x.empty() || x == "unknown" || x == "unavailable";
+          const std::string want = none ? std::string("${home_hint_text}")
+              : std::string("${home_status_prefix}") + x + "${home_status_suffix}";
+          static std::string shown = "${home_hint_text}";
+          if (want == shown) return;
+          shown = want;
+          lv_label_set_text((lv_obj_t *) id(home_hint), want.c_str());

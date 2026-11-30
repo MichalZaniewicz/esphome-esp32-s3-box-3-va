@@ -85,3 +85,7 @@ substitutions:
   calendar_today: "Dziś"
   calendar_tomorrow: "Jutro"
   calendar_more: "więcej"
+
+  # --- Kafelki akcji (base/screens/tiles.yaml) -------------------------------
+  # Tylko nagłówek: podpisy kafelków ustawiasz sam, w swoim configu.
+  tiles_title: "Sterowanie"

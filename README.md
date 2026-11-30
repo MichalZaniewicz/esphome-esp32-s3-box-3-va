@@ -85,6 +85,10 @@ https://github.com/user-attachments/assets/cfbc72c6-e62a-435a-8931-277a9ca3090a
   list and **the calendar** - the next few days from your Home Assistant
   calendars, merged into one list - each an optional package, one swipe apart.
   [Screens](#screens) below.
+- **Your own buttons**: up to six action tiles, one swipe up from home, that
+  run a script, switch a light or turn on a scene in Home Assistant and light
+  up while it is on. For the people in the house who would rather tap than
+  talk. [Action tiles](#action-tiles) below.
 - **TTS routing you choose at runtime**: the reply can come out of the box, out
   of a Home Assistant media player elsewhere in the house, or both. Details:
   [TTS routing](https://github.com/MichalZaniewicz/esphome-esp32-s3-box-3-va/wiki/TTS-routing).
@@ -307,6 +311,8 @@ base/
     shopping.yaml          # carousel: the shopping list (generated, scripts/gen_shopping.py)
     calendar.yaml          # carousel: the next few days of calendars (generated, scripts/gen_calendar.py)
     notify.yaml            # full-screen notifications from Home Assistant
+    tiles.yaml             # action tiles, one swipe up from home (generated, scripts/gen_tiles.py)
+    home-status.yaml       # a Home Assistant entity in home's hint line
     show-screen.yaml       # "Show ... screen" buttons for voice
     canvas.yaml            # Home Assistant draws on the screen
     swipe.yaml, carousel-example.yaml  # templates for your own screens
@@ -347,6 +353,8 @@ scripts/
   gen_shopping.py          # writes base/screens/shopping.yaml (its 20-row pool)
   gen_calendar.py          # writes base/screens/calendar.yaml (its 18-slot pool)
   gen_calendar_png.py      # redraws base/assets/calendar.png
+  gen_tiles.py             # writes base/screens/tiles.yaml (its six tile slots)
+  gen_tiles_png.py         # redraws base/assets/tiles.png
   esplog.py                # stream device logs over the native API
   flash.py                 # compile + OTA, but refuses to upload if the SSID
                            #   compiled into main.cpp looks like a placeholder
@@ -408,12 +416,19 @@ the line to leave it out. ESPHome merges each package's `lvgl:` block into one U
 | `shopping.yaml` | A Home Assistant **to-do list as a carousel screen**: a header bar with a cart and a count, and a rounded card of what is still to buy, one row per item with a small accent dot and a hairline, scrolling with a finger past five rows (a thin accent scrollbar and a "more below" chevron say so). Up to 20 rows, then "+N more". Adding and ticking off stay with Assist ("add milk to the shopping list" already works); the box asks for the items itself with `todo.get_items`, so nothing needs setting up in HA beyond the list. A "Show shopping list" button lets Assist bring it up by voice. Set `shopping_entity`. |
 | `calendar.yaml` | **The next few days from your Home Assistant calendars** as a carousel screen, in the shopping list's look: a heading per day ("Today", "Tomorrow", then the weekday, with the date), each event with its start time, all-day events with a dot, the time in the accent colour while an event is on. Several calendars merge into one list in time order, and an event that appears in two of them shows once. Today plus three more days by default (`calendar_days`), finished events drop off, up to 18 rows then "+N more". The box asks for the events itself with `calendar.get_events` when the screen comes into view and every five minutes while it stays there, so nothing needs setting up in HA. A "Show calendar" button lets Assist bring it up by voice. Set `calendar_entities`. |
 | `notify.yaml` | **Notifications from Home Assistant, full screen**: a big icon in the accent colour, a large title, the details under it and a countdown bar along the bottom, on LVGL's top layer so the screen underneath never changes. One action, `esphome.<device>_show_notification`, with `title`, `message`, `icon` (22 household names: washer, door, timer, package...) and `seconds` (0 = the `Notification time` slider in HA, -1 = until tapped); a tap anywhere dismisses it, and `hide_notification` clears it from an automation. Silent on purpose: sound stays with Home Assistant's own announce. Wakes a night-dimmed screen while it shows. Needs nothing else. |
+| `tiles.yaml` | **Action tiles**: up to six buttons that run something in Home Assistant - start a script and stop it again, switch a light, press a button, turn on a scene. Each tile is a label, a Material Design icon and one entity; it lights while that entity is on and dims while it is unavailable. Tiles without an entity are not drawn, and the rest lay themselves out, one row for up to three and two rows for more. One swipe up from home (`idle_page_below: page_tiles`), or a carousel stop. See [Action tiles](#action-tiles) below. |
+| `home-status.yaml` | **One Home Assistant entity in home's hint line**, under the clock, in place of "Press the button, or say the wake word": a temperature, a pump's state, anything with a prefix and a suffix around it. Falls back to the hint while the entity is unavailable. Rides on `home.yaml`; visible in the default home style, which is the one that has the hint line. |
 
 The **settings screen** is **one swipe down** from home - the device's own switches
 as tap tiles (microphone, wake sound, and where replies come out) plus a volume
 slider, each state told by shape and colour so it reads at a glance:
 
 <p align="center"><img src="base/assets/settings.png" width="300" alt="Settings screen"></p>
+
+The **action tiles** can sit **one swipe up**, the other way: your own buttons
+for Home Assistant, lit while the thing they control is on:
+
+<p align="center"><img src="base/assets/tiles.png" width="300" alt="Action tiles screen"></p>
 
 The **media screen** is **one swipe sideways** from home - cover art fetched and
 decoded on the device, title and artist on one line each, a progress bar that
@@ -888,6 +903,72 @@ and nothing it would show.
 
 To bring the screen up by voice, expose the **Show calendar** button (see
 [Switch screens by voice](#switch-screens-by-voice)).
+
+## Action tiles
+
+Add `base/screens/tiles.yaml` after `home.yaml`, give it a direction, and fill
+in a tile per thing you want a button for, up to six:
+
+```yaml
+substitutions:
+  idle_page_below: page_tiles          # one swipe UP from home
+  tile_1_label: "Pump"
+  tile_1_icon: "\U000F058F"            # water-pump
+  tile_1_entity: script.hot_water_circulation
+  tile_2_label: "Lights"
+  tile_2_icon: "\U000F0335"            # lightbulb
+  tile_2_entity: light.bathroom
+```
+
+- **The icon** is a Material Design Icons code point, in double quotes. Find
+  the icon at [pictogrammers.com/library/mdi](https://pictogrammers.com/library/mdi/);
+  its page gives the code (`F058F`), which goes in as `"\U000F058F"`. A few to
+  start from: lightbulb `F0335`, power `F0425`, fan `F0210`, water-pump `F058F`,
+  radiator `F0438`, garage `F06D9`, blinds `F00AC`, lock `F033E`, coffee-maker
+  `F109F`, robot-vacuum `F070D`, television `F0502`, palette `F03D8`.
+- **The tile lights** while its entity is `on`, `open`, `opening`, `playing`,
+  `home` or `unlocked`, is dark for anything else, and dims and ignores taps
+  while the entity is unavailable.
+- **A tap** toggles the entity: it starts a script and stops it if it is still
+  running, switches a switch, light or fan, opens or closes a cover. A scene is
+  turned on, a button or input button pressed, a lock locked or unlocked. For
+  anything else name the action, and the entity it should act on if that is not
+  the one the tile shows (the action gets `entity_id` and nothing more):
+
+  ```yaml
+    tile_3_label: "Shower"
+    tile_3_icon: "\U000F09A0"          # shower
+    tile_3_entity: binary_sensor.boiler_heating   # what lights the tile
+    tile_3_action: script.turn_on                 # what a tap runs
+    tile_3_target: script.shower_ready            # on what
+  ```
+- **Layout** follows the count: up to three tiles make one row of tall tiles,
+  four make two by two, five and six make two rows of three. Tiles with no
+  entity are not drawn at all.
+- `tiles_skip: "false"` makes the screen a **carousel stop** instead, beside
+  media and weather, for a config that already uses the swipe up for something.
+
+Needs **"Allow the device to perform Home Assistant actions"** on the device
+page in Home Assistant, the same switch the media screen needs. Without it Home
+Assistant drops every tap without a word.
+
+### Home status line
+
+`base/screens/home-status.yaml`, after `home.yaml`, puts one entity in the hint
+line under the clock:
+
+```yaml
+substitutions:
+  home_status_entity: sensor.hot_water_return_temperature
+  home_status_prefix: "Return "
+  home_status_suffix: " °C"
+```
+
+It reads prefix, state, suffix, and goes back to the usual hint while the
+entity is unknown or unavailable. For two values in one line, or a word in
+place of a number, make a template sensor in Home Assistant and point this at
+it: the formatting then changes without a reflash. The hint line belongs to the
+default home style; the other home styles leave it out, and the status with it.
 
 ## Night mode
 

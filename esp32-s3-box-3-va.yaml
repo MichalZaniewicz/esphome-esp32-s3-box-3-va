@@ -93,6 +93,27 @@ substitutions:
   # Pick calendars with a few events a day; a school timetable is too much.
   # calendar_entities: calendar.family, calendar.personal
 
+  # --- Action tiles and the home status line, both optional -------------------
+  # Tiles: up to six buttons that run something in Home Assistant, one swipe UP
+  # from home. Each is a label, a Material Design icon code point and an entity;
+  # the tile lights while the entity is on, and a tap toggles it (starts and
+  # stops a script, switches a light, presses a button, turns on a scene).
+  # Tiles left without an entity are not drawn. Needs "Allow the device to
+  # perform Home Assistant actions", like media.
+  # idle_page_below: page_tiles
+  # tile_1_label: "Pump"
+  # tile_1_icon: "\U000F058F"          # water-pump, from pictogrammers.com/library/mdi
+  # tile_1_entity: script.hot_water_circulation
+  # tile_2_label: "Lights"
+  # tile_2_icon: "\U000F0335"          # lightbulb
+  # tile_2_entity: light.bathroom
+  #
+  # Status line: the hint under the clock shows one entity instead (default
+  # home style only; the others leave the hint out).
+  # home_status_entity: sensor.hot_water_return_temperature
+  # home_status_prefix: "Return "
+  # home_status_suffix: " °C"
+
   # --- Night mode (in the core, off until switched on in Home Assistant) ------
   # Dims the screen on a schedule and brings it up for a conversation, a ringing
   # timer or a touch. These are only the starting values; all three are live
@@ -125,6 +146,10 @@ packages:
       # - base/screens/notify.yaml      # optional: notifications from Home
       #                                 #   Assistant over any screen; needs
       #                                 #   nothing else
+      # - base/screens/tiles.yaml       # optional: action tiles, one swipe up
+      #                                 #   from home (idle_page_below above)
+      # - base/screens/home-status.yaml # optional: an entity in home's hint line;
+      #                                 #   needs home.yaml
       - base/faces/${assistant}.yaml  # the assistant; it pulls in what it needs
       # - base/faces/picker.yaml        # optional: switch character from HA, see above
       - base/lang/${language}.yaml    # keep the language last

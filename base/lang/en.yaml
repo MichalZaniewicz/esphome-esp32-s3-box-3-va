@@ -91,3 +91,7 @@ substitutions:
   # Both take the track title's place, so the same 292 px width.
   media_idle_text: "Nothing playing"
   media_unknown_title: "Unknown"
+
+  # --- Action tiles (base/screens/tiles.yaml) -------------------------------
+  # Only the heading: the tile labels are your own, set in your config.
+  tiles_title: "Controls"

@@ -92,3 +92,8 @@ substitutions:
   # --- Player (base/screens/media.yaml) -------------------------------------
   media_idle_text: "Keine Wiedergabe"
   media_unknown_title: "Unbekannt"
+
+  # --- Aktionskacheln (base/screens/tiles.yaml) ------------------------------
+  # Nur die Überschrift: die Beschriftungen der Kacheln stehen in der eigenen
+  # Konfiguration.
+  tiles_title: "Steuerung"
