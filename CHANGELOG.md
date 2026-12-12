@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased (beta)
+## [1.4.0] - 2026-12-12
+
+Your own buttons on the box, and one Home Assistant value under the clock.
+Both are optional packages, so a config that does not add them builds exactly
+as before. Tagged `v1.4.0`; the example config tracks `main`, so a normal
+rebuild picks it up. With four tiles and the status line, the kitchen box
+measured about 13 KB more flash and 1.8 KB more static RAM.
 
 ### Added
 - **Action tiles** (`base/screens/tiles.yaml`, optional), suggested by

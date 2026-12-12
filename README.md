@@ -20,11 +20,12 @@ which silently removes any <img> placed inside it. -->
 
 [![Star this repo](https://img.shields.io/github/stars/MichalZaniewicz/esphome-esp32-s3-box-3-va?style=for-the-badge&logo=github&label=STAR%20THIS%20REPO&labelColor=555555&color=ffc107)](https://github.com/MichalZaniewicz/esphome-esp32-s3-box-3-va) [![Buy me a coffee](https://img.shields.io/badge/BUY%20ME%20A%20COFFEE-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/zanula)
 
-> **Status: v1.2.0, running on an ESP32-S3-BOX-3.** Wake word, the "Stop"
+> **Status: v1.4.0, running on an ESP32-S3-BOX-3.** Wake word, the "Stop"
 > word, the full Assist pipeline, full duplex audio with barge-in, voice timers
 > with their alarm, the touchscreen, the animated character, the home,
 > settings, media, weather, thermostat, shopping list and calendar screens,
-> notifications, night mode and the hello screen are all confirmed on device,
+> notifications, night mode, the hello screen, the action tiles and the home
+> status line are all confirmed on device,
 > built with ESPHome 2026.10.2 (2026.9.1 builds it too, calendar included). The
 > shipped thin config - core plus one character - measures **flash 28.3%, RAM
 > 41.6%** on 2026.10.2 (27.0%/41.3% before v1.2.0 added the Stop word; the
