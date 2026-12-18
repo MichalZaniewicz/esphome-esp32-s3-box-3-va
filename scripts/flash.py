@@ -61,7 +61,8 @@ def compiled_ssid(build_dir):
     if not os.path.isfile(main_cpp):
         return None, f"nie ma {main_cpp} - kompilacja nie doszla do generowania zrodel"
     text = io.open(main_cpp, encoding="utf-8", errors="replace").read()
-    hits = re.findall(r'set_ssid\("([^"]*)"\)', text)
+    # ESPHome 2026.12 owija napis: set_ssid(ESPHOME_F("...")).
+    hits = re.findall(r'set_ssid\((?:ESPHOME_F\()?"([^"]*)"\)', text)
     if not hits:
         return None, "w main.cpp nie ma ani jednego set_ssid(...) - sprawdz blok wifi"
     unique = sorted(set(hits))

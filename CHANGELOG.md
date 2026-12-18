@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased (beta)
+
+### Fixed
+- **Builds on ESPHome 2026.12 again**, reported by atelolen2-cmd in
+  [#9](https://github.com/MichalZaniewicz/esphome-esp32-s3-box-3-va/issues/9).
+  2026.12 moved to ESP-IDF 6.1, where the esp-dl library no longer compiled
+  (`'uint32_t' does not name a type`) and a type used by the audio stack was
+  gone. Both are fixed in the audio stack fork; the audio processing itself is
+  unchanged. Built with 2026.11.3 and 2026.12.1, and run on the box with
+  2026.12.1: wake word, replies and talking over the box's own speaker.
+- `scripts/flash.py` reads the Wi-Fi name from ESPHome 2026.12 builds, which
+  write it differently in the generated code, instead of refusing them.
+
 ## [1.4.0] - 2026-12-12
 
 Your own buttons on the box, and one Home Assistant value under the clock.

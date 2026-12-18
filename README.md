@@ -274,6 +274,7 @@ or smaller face rescales without touching the engine. Details:
 > Requires **ESPHome 2026.7.0+** - that is where `image:` became a platform component.
 > Built and run on 2026.9.1, 2026.10.0 and 2026.10.2; 2026.10 needs v1.1.2 or
 > newer. v1.2.0 is confirmed on device with 2026.10.2 and also builds on 2026.9.1.
+> 2026.12 needs a version newer than v1.4.0, confirmed on device with 2026.12.1.
 
 1. Copy `secrets.example.yaml` to `secrets.yaml` and fill in your Wi-Fi.
 2. Copy **`esp32-s3-box-3-va.yaml`** next to it and edit the `substitutions:` at
